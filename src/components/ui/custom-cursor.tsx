@@ -74,7 +74,7 @@ export default function CustomCursor() {
           width: hovering ? 48 : 16,
           height: hovering ? 48 : 16,
           borderRadius: "50%",
-          background: hovering ? "rgba(229, 72, 77, 0.4)" : "var(--color-accent)",
+          background: hovering ? "rgba(194, 65, 12, 0.35)" : "var(--color-accent)",
           opacity: visible ? 1 : 0,
           transition: "width 0.3s cubic-bezier(0.16,1,0.3,1), height 0.3s cubic-bezier(0.16,1,0.3,1), background 0.3s, opacity 0.3s",
           mixBlendMode: hovering ? "normal" : "exclusion",
