@@ -24,37 +24,43 @@ export const maxDuration = 60;
 // Vercel. The system prompt contains only public portfolio data, so it is
 // safe to send to these third parties; never add private details to it.
 //
-// 1. Pollinations Classic — https://text.pollinations.ai/openai
+// 1. Free.ai — https://api.free.ai/v1/chat/completions (model "auto")
+//    Anonymous token budget per IP; best quality/speed of the free tiers.
+// 2. Pollinations Classic — https://text.pollinations.ai/openai
 //    Anonymous only: sending ANY Authorization header triggers 402.
 //    Limits: ~1 request/45s, 100 replies/day per network, 16k-char prompt.
-// 2. Free.ai — https://api.free.ai/v1/chat/completions (model "auto")
-//    Anonymous token budget per IP; better model quality than Pollinations.
+//    Short timeout: its daily cap is often already exhausted on shared
+//    egress IPs, and waiting on it just delays the next provider.
 // 3. VLM Run gateway — https://gateway.vlm.run/openai/chat/completions
 //    Anonymous small model; last resort so chat still answers something.
 interface FallbackProvider {
   name: string;
   url: string;
   model: string;
+  timeoutMs: number;
   /** Cap history sent (Pollinations' 16k-char prompt limit). */
   maxHistory?: number;
 }
 
 const FALLBACK_PROVIDERS: FallbackProvider[] = [
   {
+    name: "free.ai",
+    url: "https://api.free.ai/v1/chat/completions",
+    model: "auto",
+    timeoutMs: 20_000,
+  },
+  {
     name: "pollinations",
     url: "https://text.pollinations.ai/openai",
     model: "openai-fast",
     maxHistory: 6,
-  },
-  {
-    name: "free.ai",
-    url: "https://api.free.ai/v1/chat/completions",
-    model: "auto",
+    timeoutMs: 8_000,
   },
   {
     name: "vlm-run",
     url: "https://gateway.vlm.run/openai/chat/completions",
     model: "qwen/qwen3.5-0.8b",
+    timeoutMs: 8_000,
   },
 ];
 
@@ -76,7 +82,7 @@ async function callFallbackProvider(
       temperature: 0.3,
       max_tokens: 700,
     }),
-    signal: AbortSignal.timeout(25_000),
+    signal: AbortSignal.timeout(provider.timeoutMs),
   });
   if (!res.ok) {
     throw new Error(`${provider.name} responded ${res.status}`);
@@ -241,6 +247,33 @@ ${contact}
 - Based in **Gurugram, India**; B.Tech Computer Science (IoT), Chandigarh University`;
 }
 
+/** Deterministic last-resort answer built from the same portfolio data. */
+function localFallbackAnswer(messages: ChatMessage[]): string {
+  const q = (messages[messages.length - 1]?.content ?? "").toLowerCase();
+  const contact = contactLinks
+    .map((c) => `- **${c.label}:** ${c.href.replace(/^mailto:/, "")}`)
+    .join("\n");
+  if (/contact|email|reach|linkedin|github|hire|connect/.test(q)) {
+    return `You can reach Prabhav directly via:\n${contact}\n\nFeel free to connect and start a conversation!`;
+  }
+  if (/rag|langchain|llm|genai|generative|ai automation|agent/.test(q)) {
+    return `Prabhav builds production GenAI systems at Accenture: LangChain + PostgreSQL vector search RAG pipelines (Claude + OpenAI embeddings) automating L1/L2 support across **33 Siemens service groups** — **290+ tickets/day**, **94%** handling-time reduction, **78+ hours/day** saved.\n\nWant the full story? Reach him here:\n${contact}`;
+  }
+  if (/stack|skill|tech|language|framework/.test(q)) {
+    const skills = skillCategories
+      .map((c) => `- **${c.name}:** ${c.items.join(", ")}`)
+      .join("\n");
+    return `Prabhav's core stack:\n${skills}`;
+  }
+  if (/project|built|work|experience|accenture|impact/.test(q)) {
+    const list = projects
+      .map((p) => `- **${p.name}:** ${p.description}`)
+      .join("\n");
+    return `Highlights of Prabhav's work:\n${list}\n\nFull details are in the Projects section above, or reach him here:\n${contact}`;
+  }
+  return `${aboutContent.paragraphs[0]}\n\nYou can reach Prabhav directly via:\n${contact}`;
+}
+
 export async function POST(req: NextRequest) {
   try {
     const ip =
@@ -351,10 +384,14 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    return Response.json(
-      { error: "Sorry, the assistant is unavailable right now. Please try again in a moment." },
-      { status: 503 }
-    );
+    // Last resort: deterministic answer from portfolio data, so the chat
+    // never dead-ends even if every AI provider is capped/down.
+    return new Response(localFallbackAnswer(messages), {
+      headers: {
+        "Content-Type": "text/plain; charset=utf-8",
+        "X-Chat-Provider": "local-faq",
+      },
+    });
   } catch (err) {
     console.error("Chat API error:", err);
     return Response.json(
