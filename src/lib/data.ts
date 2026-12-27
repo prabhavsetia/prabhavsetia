@@ -1,17 +1,19 @@
 export const personalInfo = {
   name: "Prabhav Setia",
   initials: "PS",
-  roles: ["Software Engineer", "Full-Stack Developer", "AI Automation Engineer"],
+  roles: ["GenAI Engineer", "LLM & RAG Engineer", "Software Engineer"],
+  location: "Gurugram, India",
+  headline: "Software Engineer — AI Automation Platform at Accenture | GenAI, LLM, RAG, LangChain, Python",
 };
 
 export const aboutContent = {
   paragraphs: [
-    "I'm a Software Engineer at Accenture with a focus on turning messy, manual enterprise workflows into clean, automated systems. Over the past 2.5 years, I've gone from writing my first React components to leading automation initiatives that handle hundreds of support tickets daily with minimal human intervention.",
+    "I'm a Software Engineer at Accenture with a focus on turning messy, manual enterprise workflows into clean, automated systems. Over the past 3 years, I've gone from writing my first React components to leading GenAI automation initiatives — LangChain and RAG pipelines included — that handle hundreds of support tickets daily with minimal human intervention.",
     "My work sits at the intersection of full-stack development and intelligent automation. I've built enterprise CMS platforms, operational dashboards, and AI-driven workflow systems — always with an eye toward reducing the gap between what humans do repeatedly and what machines should handle instead.",
     "I believe in writing code that's clear enough to not need comments, building systems that are simple enough to not need documentation, and automating everything that wastes someone's time.",
   ],
   stats: [
-    { number: "2.5+", label: "Years of enterprise engineering experience" },
+    { number: "3+", label: "Years of enterprise engineering experience" },
     { number: "78+", label: "Person-hours saved per day through automation" },
     { number: "290+", label: "Tickets processed daily by AI workflows" },
     { number: "94%", label: "Reduction in ticket handling time" },
@@ -28,25 +30,25 @@ export interface ExperienceEntry {
 
 export const experience: ExperienceEntry[] = [
   {
-    role: "Advanced App Engineering Analyst — Lead",
+    role: "Software Engineer — AI Automation Platform",
     company: "Accenture",
     dateRange: "Dec 2025 — Present",
     highlights: [
-      "Leading automation initiatives and Admin Cockpit development for enterprise workflow systems",
-      "Owning feature architecture, workflow modernization, and technical delivery",
-      "Architecting full-stack solutions using Angular, React.js, Node.js, TypeScript, and Python",
-      "Driving workflow automation that reduced repetitive manual processes",
+      "Architected an AI-driven L1/L2 support automation platform spanning 33 Siemens service groups",
+      "Designed PostgreSQL schema, REST contracts for 6 microservices, and RAG pipelines with LangChain and PostgreSQL vector search",
+      "Processing 290+ tickets/day; reduced resolution effort 94% (16 min to under 1 min), saving 78+ operational hours/day",
+      "Leading sprint planning and PR reviews for 3 junior developers; owning production support",
     ],
     isCurrent: true,
   },
   {
-    role: "Advanced App Engineering Associate",
+    role: "Associate Software Engineer",
     company: "Accenture",
     dateRange: "Sep 2023 — Nov 2025",
     highlights: [
-      "Developed scalable enterprise applications using Angular, React.js, TypeScript, and Node.js",
-      "Built reusable UI components and API integration layers",
-      "Contributed to frontend architecture improvements and workflow optimization",
+      "Built 4 REST APIs for the Enterprise Admin Cockpit (access provisioning, health checks, billing retrieval)",
+      "Developed a React.js + TypeScript portal for a no-code drag-and-drop agent builder supporting 30,000+ users",
+      "Contributed to a CMS-backed platform serving 60,000+ end users",
       "Implemented authentication workflows and role-based access control",
     ],
     isCurrent: false,
@@ -90,8 +92,8 @@ export const projects: Project[] = [
     id: "ai-automation",
     name: "AI-Driven Workflow Automation",
     description:
-      "Led development of AI automation for enterprise L1 support — handling 290+ tickets daily across 32 business services in a 24x7 environment.",
-    tags: ["Python", "TypeScript", "Node.js", "AI Workflows"],
+      "Led development of AI automation for enterprise L1 support — handling 290+ tickets daily across 33 Siemens service groups in a 24x7 environment.",
+    tags: ["LangChain", "RAG", "Python", "LLM"],
     metrics: [
       { value: "16m → 1m", label: "Handling time" },
       { value: "78+ hrs", label: "Saved daily" },
@@ -101,22 +103,23 @@ export const projects: Project[] = [
     modal: {
       badge: "Featured Project",
       problem:
-        "Enterprise L1 support operations were handling 290+ tickets per day across 32 business services in a 24x7 environment. Each ticket required approximately 16 minutes of manual effort — queue analysis, assignment, knowledge-base research, work-note generation, response drafting, and resolution handling.",
+        "Enterprise L1 support operations were handling 290+ tickets per day across 33 Siemens service groups in a 24x7 environment. Each ticket required approximately 16 minutes of manual effort — queue analysis, assignment, knowledge-base research, work-note generation, response drafting, and resolution handling.",
       approach:
         "Designed automated ticket-processing workflows capable of performing queue analysis, ticket assignment, knowledge-base research, work-note generation, response drafting, and resolution/escalation handling with minimal human intervention. Integrated multiple enterprise knowledge systems including KB repositories, Wiki platforms, Confluence, and SharePoint.",
       impactMetrics: [
         { value: "94%", label: "Handling time reduction" },
         { value: "78+ hrs", label: "Saved per day" },
         { value: "290+", label: "Tickets processed daily" },
-        { value: "32", label: "Business services" },
+        { value: "33", label: "Siemens service groups" },
       ],
       techStack: [
         "Python",
         "TypeScript",
         "Node.js",
         "REST APIs",
-        "AI Automation",
-        "Knowledge Systems",
+        "LangChain",
+        "RAG",
+        "PostgreSQL Vector Search",
       ],
     },
   },
@@ -214,36 +217,29 @@ export interface SkillCategory {
 
 export const skillCategories: SkillCategory[] = [
   {
-    name: "Frontend",
-    items: ["Angular", "React.js", "TypeScript", "JavaScript", "HTML5 / CSS3", "State Mgmt"],
+    name: "GenAI & LLM",
+    items: ["LangChain", "RAG Pipelines", "LLM Integration", "AI Agents", "Prompt Engineering", "Vector Search"],
   },
   {
-    name: "Backend & APIs",
-    items: ["Node.js", "Express.js", "Python", "REST APIs", "JWT Auth", "Microservices"],
+    name: "Languages & Backend",
+    items: ["Python", "TypeScript", "Node.js", "FastAPI", "REST APIs", "Microservices"],
+  },
+  {
+    name: "Frontend",
+    items: ["React.js", "JavaScript", "HTML5 / CSS3", "State Mgmt"],
   },
   {
     name: "Data & Cloud",
-    items: ["MongoDB", "PostgreSQL", "MySQL", "Azure", "AWS", "Docker"],
-  },
-  {
-    name: "AI & Automation",
-    items: [
-      "AI Workflows",
-      "LLM Integration",
-      "Ticket Automation",
-      "Knowledge Systems",
-      "Workflow Orchestration",
-      "Prompt Engineering",
-    ],
+    items: ["PostgreSQL", "MongoDB", "Azure", "Docker", "CI/CD"],
   },
   {
     name: "Tools & Methods",
-    items: ["Git / GitHub", "Jira", "Postman", "Agile / Scrum", "CI/CD", "Release Mgmt"],
+    items: ["Git / GitHub", "Jira", "Postman", "Agile / Scrum", "Release Mgmt"],
   },
 ];
 
 export const contactLinks = [
-  { label: "Email", href: "mailto:prabhav.setia@gmail.com", icon: "mail" },
+  { label: "Email", href: "mailto:prabhav.setia21@gmail.com", icon: "mail" },
   { label: "LinkedIn", href: "https://linkedin.com/in/prabhavsetia", icon: "linkedin" },
   { label: "GitHub", href: "https://github.com/prabhavsetia", icon: "github" },
 ];
