@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import Markdown from "./markdown";
 
 interface Message {
   role: "user" | "assistant";
@@ -148,7 +149,17 @@ export default function ChatPopup({
             {messages.map((msg, i) => (
               <div key={i} className={`chat-msg ${msg.role}`}>
                 <div className={`chat-bubble ${msg.role}`}>
-                  {msg.content || (isLoading && i === messages.length - 1 ? "..." : "")}
+                  {msg.content ? (
+                    msg.role === "assistant" ? (
+                      <Markdown text={msg.content} />
+                    ) : (
+                      msg.content
+                    )
+                  ) : isLoading && i === messages.length - 1 ? (
+                    "..."
+                  ) : (
+                    ""
+                  )}
                 </div>
               </div>
             ))}
