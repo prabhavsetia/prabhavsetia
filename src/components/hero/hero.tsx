@@ -1,54 +1,50 @@
 "use client";
 
-import { useEffect, useState, useRef, useCallback } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { personalInfo } from "@/lib/data";
 import { staggerContainer, staggerItem } from "@/lib/animations";
 import MagneticButton from "@/components/ui/magnetic-button";
 
 export default function Hero() {
-  const [displayText, setDisplayText] = useState("");
-  const wordIdx = useRef(0);
-  const charIdx = useRef(0);
-  const deleting = useRef(false);
-  const timeoutRef = useRef<ReturnType<typeof setTimeout>>(null);
-
-  const typeLoop = useCallback(() => {
-    const words = personalInfo.roles;
-    const word = words[wordIdx.current];
-    if (!deleting.current) {
-      setDisplayText(word.substring(0, charIdx.current + 1));
-      charIdx.current++;
-      if (charIdx.current === word.length) {
-        deleting.current = true;
-        timeoutRef.current = setTimeout(typeLoop, 2000);
-        return;
-      }
-      timeoutRef.current = setTimeout(typeLoop, 80);
-    } else {
-      setDisplayText(word.substring(0, charIdx.current));
-      charIdx.current--;
-      if (charIdx.current < 0) {
-        deleting.current = false;
-        charIdx.current = 0;
-        wordIdx.current = (wordIdx.current + 1) % words.length;
-        timeoutRef.current = setTimeout(typeLoop, 400);
-        return;
-      }
-      timeoutRef.current = setTimeout(typeLoop, 40);
-    }
-  }, []);
+  const [displayText, setDisplayText] = useState(personalInfo.roles[0]);
 
   useEffect(() => {
-    typeLoop();
-    return () => { if (timeoutRef.current) clearTimeout(timeoutRef.current); };
-  }, [typeLoop]);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let wordIdx = 0;
+    let charIdx = personalInfo.roles[0].length;
+    let deleting = true;
+    let timer: ReturnType<typeof setTimeout>;
+    const tick = () => {
+      const word = personalInfo.roles[wordIdx];
+      if (!deleting) {
+        charIdx++;
+        setDisplayText(word.substring(0, charIdx));
+        if (charIdx === word.length) {
+          deleting = true;
+          timer = setTimeout(tick, 2000);
+          return;
+        }
+        timer = setTimeout(tick, 80);
+      } else {
+        charIdx--;
+        setDisplayText(word.substring(0, Math.max(charIdx, 0)));
+        if (charIdx <= 0) {
+          deleting = false;
+          charIdx = 0;
+          wordIdx = (wordIdx + 1) % personalInfo.roles.length;
+          timer = setTimeout(tick, 400);
+          return;
+        }
+        timer = setTimeout(tick, 40);
+      }
+    };
+    timer = setTimeout(tick, 2000);
+    return () => clearTimeout(timer);
+  }, []);
 
   return (
     <section className="min-h-screen flex items-center relative overflow-hidden text-center" style={{ padding: "0 clamp(24px, 6vw, 80px)" }}>
-      <div className="absolute w-[500px] h-[500px] rounded-full pointer-events-none" style={{ filter: "blur(150px)", background: "var(--color-accent)", opacity: 0.12, top: "-200px", right: "-100px" }} />
-      <div className="absolute w-[400px] h-[400px] rounded-full pointer-events-none" style={{ filter: "blur(150px)", background: "#8B5CF6", opacity: 0.08, bottom: "-200px", left: "-200px" }} />
-      <div className="absolute w-[600px] h-[600px] rounded-full pointer-events-none" style={{ filter: "blur(150px)", background: "var(--color-accent-light)", opacity: 0.05, top: "50%", left: "50%", transform: "translate(-50%, -50%)" }} />
 
       <motion.div className="max-w-[1200px] mx-auto w-full" variants={staggerContainer} initial="hidden" animate="visible">
         <motion.h1 variants={staggerItem} className="font-heading font-normal leading-[1.05] tracking-[-2px] text-text-primary mb-5" style={{ fontSize: "clamp(56px, 8vw, 120px)" }}>
@@ -59,6 +55,9 @@ export default function Hero() {
           <span className="text-accent font-semibold" style={{ borderRight: "2px solid var(--color-accent)", paddingRight: 4, animation: "blink 1s step-end infinite" }}>
             {displayText}
           </span>
+        </motion.p>
+        <motion.p variants={staggerItem} className="text-text-tertiary text-sm tracking-wide mb-10">
+          {personalInfo.headline} · {personalInfo.location}
         </motion.p>
         <motion.div variants={staggerItem} className="flex gap-4 justify-center flex-wrap">
           <MagneticButton className="btn-primary" onClick={() => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })}>Explore My Work</MagneticButton>

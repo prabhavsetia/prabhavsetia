@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import Markdown from "./markdown";
 
 interface Message {
   role: "user" | "assistant";
@@ -9,10 +10,14 @@ interface Message {
 }
 
 const STARTERS = [
-  "What's Prabhav's experience?",
-  "Tell me about the AI project",
+  "What's Prabhav's experience with RAG and LangChain?",
+  "Tell me about the AI automation project",
+  "What impact did his work have at Accenture?",
   "What tech stack does he use?",
+  "How can I contact Prabhav?",
 ];
+
+const MAX_MESSAGE_CHARS = 1000;
 
 export default function ChatPopup({
   isOpen,
@@ -60,7 +65,12 @@ export default function ChatPopup({
         body: JSON.stringify({ messages: newMessages }),
       });
 
-      if (!res.ok) throw new Error("API error");
+      if (!res.ok) {
+        const data = await res.json().catch(() => null);
+        throw new Error(
+          data?.error || "Sorry, I couldn't process that. Please try again."
+        );
+      }
 
       const reader = res.body?.getReader();
       if (!reader) throw new Error("No reader");
@@ -78,10 +88,16 @@ export default function ChatPopup({
           { role: "assistant", content: assistantText },
         ]);
       }
-    } catch {
+    } catch (err) {
       setMessages(prev => [
-        ...prev,
-        { role: "assistant", content: "Sorry, I couldn't process that. Please try again." },
+        ...prev.filter(m => m.content !== ""),
+        {
+          role: "assistant",
+          content:
+            err instanceof Error
+              ? err.message
+              : "Sorry, I couldn't process that. Please try again.",
+        },
       ]);
     } finally {
       setIsLoading(false);
@@ -133,7 +149,17 @@ export default function ChatPopup({
             {messages.map((msg, i) => (
               <div key={i} className={`chat-msg ${msg.role}`}>
                 <div className={`chat-bubble ${msg.role}`}>
-                  {msg.content || (isLoading && i === messages.length - 1 ? "..." : "")}
+                  {msg.content ? (
+                    msg.role === "assistant" ? (
+                      <Markdown text={msg.content} />
+                    ) : (
+                      msg.content
+                    )
+                  ) : isLoading && i === messages.length - 1 ? (
+                    "..."
+                  ) : (
+                    ""
+                  )}
                 </div>
               </div>
             ))}
@@ -146,7 +172,8 @@ export default function ChatPopup({
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Type a question..."
+              placeholder="Ask about Prabhav's work..."
+              maxLength={MAX_MESSAGE_CHARS}
               className="chat-input"
               disabled={isLoading}
             />

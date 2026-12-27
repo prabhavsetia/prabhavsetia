@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import type { Project } from "@/lib/data";
 
@@ -11,6 +12,12 @@ export default function ProjectModal({
   project: Project | null;
   onClose: () => void;
 }) {
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
+
   useEffect(() => {
     if (!project) return;
     document.body.style.overflow = "hidden";
@@ -24,7 +31,11 @@ export default function ProjectModal({
     };
   }, [project, onClose]);
 
-  return (
+  if (!mounted) return null;
+
+  // Portal to body: modal lives inside <main> (z-index:1 stacking context),
+  // which would trap it under the fixed navbar (z-index:100).
+  return createPortal(
     <AnimatePresence>
       {project && (
         <motion.div
@@ -105,6 +116,7 @@ export default function ProjectModal({
           </motion.div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }

@@ -1,20 +1,20 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-bg-primary: #0A0A0B;
-  --color-bg-secondary: #111113;
-  --color-bg-tertiary: #1A1A1D;
-  --color-bg-card: #141416;
-  --color-bg-card-hover: #1A1A1D;
+  --color-bg-primary: #FAF6EF;
+  --color-bg-secondary: #F3EBDD;
+  --color-bg-tertiary: #FFFDF8;
+  --color-bg-card: #FFFDF8;
+  --color-bg-card-hover: #F7EFE0;
 
-  --color-text-primary: #EDEDEF;
-  --color-text-secondary: #9B9BA3;
-  --color-text-tertiary: #65656D;
-  --color-text-inverse: #0A0A0B;
+  --color-text-primary: #1C1917;
+  --color-text-secondary: #57534E;
+  --color-text-tertiary: #78716C;
+  --color-text-inverse: #FAF6EF;
 
-  --color-accent: #E5484D;
-  --color-accent-light: #F27A7D;
-  --color-accent-dark: #C13538;
+  --color-accent: #C2410C;
+  --color-accent-light: #9A3412;
+  --color-accent-dark: #7C2D12;
 
   --font-heading: var(--font-heading);
   --font-body: var(--font-body);
@@ -22,11 +22,11 @@
 
 @layer base {
   :root {
-    --accent-soft: rgba(229, 72, 77, 0.12);
-    --accent-glow: rgba(229, 72, 77, 0.25);
-    --border-color: rgba(255, 255, 255, 0.08);
-    --border-light: rgba(255, 255, 255, 0.05);
-    --border-hover: rgba(229, 72, 77, 0.3);
+    --accent-soft: rgba(194, 65, 12, 0.08);
+    --accent-glow: rgba(194, 65, 12, 0.22);
+    --border-color: rgba(28, 25, 23, 0.14);
+    --border-light: rgba(28, 25, 23, 0.08);
+    --border-hover: rgba(194, 65, 12, 0.45);
     --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   }
 
@@ -47,7 +47,7 @@
     line-height: 1.7;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
-    cursor: none;
+    cursor: auto;
   }
 
   ::selection {
@@ -58,14 +58,14 @@
   a {
     color: var(--color-accent-light);
     text-decoration: none;
-    cursor: none;
+    cursor: auto;
   }
   a:hover {
     color: var(--color-accent);
   }
 
   button {
-    cursor: none;
+    cursor: auto;
   }
 }
 
@@ -74,7 +74,7 @@
   .grid-container {
     display: grid;
     gap: 2px;
-    background: rgba(255, 255, 255, 0.03);
+    background: rgba(28, 25, 23, 0.06);
     border: 1px solid var(--border-color);
     overflow: hidden;
   }
@@ -84,7 +84,7 @@
   }
 
   .grid-cell {
-    background: var(--color-bg-primary);
+    background: rgba(250, 246, 239, 0.82);
     padding: 36px;
     transition: background 0.5s var(--ease-out-expo);
   }
@@ -134,7 +134,7 @@
     font-size: 14px;
     color: var(--color-text-secondary);
     padding: 10px 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    border-bottom: 1px solid rgba(28, 25, 23, 0.07);
     transition: all 0.3s var(--ease-out-expo);
     position: relative;
     padding-left: 0;
@@ -237,7 +237,7 @@
   .modal-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.75);
+    background: rgba(28, 25, 23, 0.55);
     backdrop-filter: blur(16px);
     z-index: 200;
     display: flex;
@@ -268,8 +268,8 @@
     inset: 0;
     opacity: 0.02;
     background-image:
-      linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px);
+      linear-gradient(rgba(28,25,23,0.5) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(28,25,23,0.5) 1px, transparent 1px);
     background-size: 40px 40px;
     pointer-events: none;
   }
@@ -287,7 +287,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    cursor: none;
+    cursor: auto;
     z-index: 10;
     transition: all 0.3s var(--ease-out-expo);
   }
@@ -348,7 +348,7 @@
   }
 
   .modal-section + .modal-section {
-    border-top: 1px solid rgba(255, 255, 255, 0.04);
+    border-top: 1px solid rgba(28, 25, 23, 0.08);
   }
 
   .section-eyebrow {
@@ -381,7 +381,7 @@
   }
 
   .impact-section {
-    border-top: 1px solid rgba(255, 255, 255, 0.04);
+    border-top: 1px solid rgba(28, 25, 23, 0.08);
   }
 
   .impact-eyebrow {
@@ -410,21 +410,21 @@
     display: flex;
     justify-content: center;
     gap: 1px;
-    background: rgba(229, 72, 77, 0.08);
-    border-top: 1px solid rgba(229, 72, 77, 0.2);
-    border-bottom: 1px solid rgba(229, 72, 77, 0.2);
+    background: rgba(194, 65, 12, 0.07);
+    border-top: 1px solid rgba(194, 65, 12, 0.25);
+    border-bottom: 1px solid rgba(194, 65, 12, 0.25);
   }
 
   .impact-cell {
     flex: 1;
-    background: rgba(229, 72, 77, 0.06);
+    background: rgba(194, 65, 12, 0.05);
     padding: 28px 20px;
     text-align: center;
     transition: background 0.4s var(--ease-out-expo);
   }
 
   .impact-cell:hover {
-    background: rgba(229, 72, 77, 0.12);
+    background: rgba(194, 65, 12, 0.1);
   }
 
   .impact-value {
@@ -445,7 +445,7 @@
 
   .tech-section {
     padding: 28px 48px 20px;
-    border-top: 1px solid rgba(255, 255, 255, 0.04);
+    border-top: 1px solid rgba(28, 25, 23, 0.08);
   }
 
   .tech-eyebrow {
@@ -508,7 +508,7 @@
   .modal-footer a.modal-link-primary {
     background: var(--color-accent);
     color: white;
-    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    border-right: 1px solid rgba(255, 255, 255, 0.25);
   }
 
   .modal-footer a.modal-link-primary:hover {
@@ -624,7 +624,7 @@
   }
 
   .navbar.scrolled {
-    background: rgba(10, 10, 11, 0.8);
+    background: rgba(250, 246, 239, 0.85);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     padding: 14px 40px;
@@ -675,7 +675,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    cursor: none;
+    cursor: auto;
     z-index: 150;
     padding: 0;
     overflow: visible;
@@ -691,7 +691,7 @@
 
   .chat-fab:hover {
     transform: scale(1.1);
-    filter: drop-shadow(0 0 12px rgba(229, 72, 77, 0.6)) drop-shadow(0 0 30px rgba(229, 72, 77, 0.3));
+    filter: drop-shadow(0 6px 16px rgba(194, 65, 12, 0.35));
     animation: none;
   }
 
@@ -722,7 +722,7 @@
     flex-direction: column;
     align-items: center;
     gap: 6px;
-    cursor: none;
+    cursor: auto;
     animation: chat-label-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
     animation-delay: 1.5s;
     opacity: 0;
@@ -769,8 +769,10 @@
     position: fixed;
     bottom: 100px;
     right: 32px;
-    width: 380px;
-    max-height: 520px;
+    width: min(380px, calc(100vw - 24px));
+    max-width: calc(100vw - 24px);
+    box-sizing: border-box;
+    max-height: min(520px, calc(100dvh - 120px));
     background: var(--color-bg-tertiary);
     border: 1px solid var(--border-color);
     z-index: 150;
@@ -797,7 +799,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    cursor: none;
+    cursor: auto;
     transition: all 0.2s;
   }
 
@@ -809,6 +811,8 @@
   .chat-messages {
     flex: 1;
     overflow-y: auto;
+    overflow-x: hidden;
+    min-width: 0;
     padding: 20px;
     scrollbar-width: none;
     -ms-overflow-style: none;
@@ -832,7 +836,7 @@
     border: 1px solid var(--border-color);
     color: var(--color-text-secondary);
     font-size: 13px;
-    cursor: none;
+    cursor: auto;
     transition: all 0.3s var(--ease-out-expo);
   }
 
@@ -852,9 +856,44 @@
 
   .chat-bubble {
     max-width: 85%;
+    min-width: 0;
+    box-sizing: border-box;
     padding: 10px 14px;
     font-size: 14px;
     line-height: 1.6;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  /* Rendered markdown inside assistant bubbles */
+  .chat-md { min-width: 0; overflow-wrap: anywhere; }
+  .chat-md-p { margin: 0 0 8px; }
+  .chat-md-p:last-child { margin-bottom: 0; }
+  .chat-md-heading { font-weight: 700; color: var(--color-text-primary); }
+  .chat-md-list {
+    margin: 4px 0 8px;
+    padding-left: 18px;
+  }
+  .chat-md-list:last-child { margin-bottom: 0; }
+  .chat-md-list li { margin-bottom: 4px; overflow-wrap: anywhere; }
+  .chat-md-list li:last-child { margin-bottom: 0; }
+  ul.chat-md-list { list-style: disc; }
+  ol.chat-md-list { list-style: decimal; }
+  .chat-md strong { color: var(--color-text-primary); font-weight: 700; }
+  .chat-md-link {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    overflow-wrap: anywhere;
+    word-break: break-all;
+  }
+  .chat-md-code {
+    font-family: ui-monospace, monospace;
+    font-size: 12.5px;
+    background: var(--color-bg-primary);
+    border: 1px solid var(--border-color);
+    padding: 1px 5px;
+    overflow-wrap: anywhere;
   }
 
   .chat-bubble.user {
@@ -876,6 +915,7 @@
 
   .chat-input {
     flex: 1;
+    min-width: 0;
     padding: 14px 16px;
     background: var(--color-bg-primary);
     border: none;
@@ -897,7 +937,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    cursor: none;
+    cursor: auto;
     transition: background 0.2s;
   }
 
@@ -911,6 +951,18 @@
   }
 }
 
+/* Three.js backdrop */
+.three-background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.three-background canvas { display: block; }
+main { position: relative; z-index: 1; }
+/* .navbar stays position:fixed; z-index:100 (defined above) so it sits
+   above main/hero and its mobile menu remains clickable. */
+
 /* Noise overlay */
 body::after {
   content: '';
@@ -918,7 +970,7 @@ body::after {
   inset: 0;
   z-index: 9000;
   pointer-events: none;
-  opacity: 0.025;
+  opacity: 0.018;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
   background-repeat: repeat;
 }
@@ -983,12 +1035,17 @@ body::after {
     padding-left: 36px;
   }
   .chat-popup {
-    right: 16px;
-    left: 16px;
+    right: 12px;
+    left: 12px;
     width: auto;
-    bottom: 88px;
-    max-height: 70vh;
+    max-width: calc(100vw - 24px);
+    bottom: 92px;
+    max-height: min(70dvh, calc(100dvh - 108px));
   }
+  .chat-messages { padding: 16px 14px; min-height: 240px; }
+  .chat-bubble { max-width: 92%; }
+  .chat-header { padding: 14px 16px; }
+  .chat-input { font-size: 16px; /* stops iOS focus zoom */ }
   .chat-fab {
     bottom: 16px;
     right: 16px;

@@ -18,7 +18,7 @@ const dmSans = DM_Sans({
 export const metadata: Metadata = {
   title: "Prabhav Setia",
   description:
-    "Software Engineer specializing in AI-powered enterprise automation, full-stack platforms, and workflow systems. 94% ticket handling time reduction. Based in Bengaluru, India.",
+    "GenAI engineer in Gurugram building LLM, RAG and LangChain systems at Accenture. 94% ticket handling time reduction, 78+ hours saved daily.",
   metadataBase: new URL("https://prabhavsetia.com"),
   alternates: {
     canonical: "/",
@@ -27,7 +27,9 @@ export const metadata: Metadata = {
     "Prabhav Setia",
     "Software Engineer",
     "AI Automation",
-    "Full-Stack Developer",
+    "GenAI Engineer",
+    "LLM",
+    "RAG",
     "React.js",
     "Node.js",
     "TypeScript",
