@@ -8,13 +8,14 @@ import Contact from "@/components/contact/contact";
 import CustomCursor from "@/components/ui/custom-cursor";
 import ScrollProgress from "@/components/ui/scroll-progress";
 import ChatButton from "@/components/chat/chat-button";
+import ThreeBackground from "@/components/ui/three-background";
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Prabhav Setia",
   url: "https://prabhavsetia.com",
-  jobTitle: "Software Engineer",
+  jobTitle: "Software Engineer — AI Automation Platform",
   worksFor: {
     "@type": "Organization",
     name: "Accenture",
@@ -40,7 +41,7 @@ const jsonLd = {
   },
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Bengaluru",
+    addressLocality: "Gurugram",
     addressCountry: "IN",
   },
 };
@@ -52,6 +53,7 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <ThreeBackground />
       <CustomCursor />
       <ScrollProgress />
       <Navbar />
